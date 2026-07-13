@@ -1,0 +1,26 @@
+# Default profile ? production (Elasticsearch, no JPA)
+spring:
+  elasticsearch:
+    uris: http://localhost:9200
+  autoconfigure:
+    exclude:
+      - org.springframework.boot.autoconfigure.jdbc.DataSourceAutoConfiguration
+      - org.springframework.boot.autoconfigure.orm.jpa.HibernateJpaAutoConfiguration
+      - org.springframework.boot.autoconfigure.data.jpa.JpaRepositoriesAutoConfiguration
+
+---
+# Profile: test ? activates JPA + H2
+spring:
+  config:
+    activate:
+      on-profile: test
+  datasource:
+    url: jdbc:h2:mem:taskdb
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+  jpa:
+    hibernate:
+      ddl-auto: update
+  autoconfigure:
+    exclude:   # remove exclusions ? JPA will work normally
